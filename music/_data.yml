@@ -22,3 +22,21 @@ music:
     img: /music/theheartsoflonelypeople.png
     url: https://open.spotify.com/album/6AyCl8rD14ZRgoOUyxbd1r
     spotify: 7r6W9rHRSHd3Pa5vPqsQs9
+  
+  - name: Load My Revolver, Baby
+    artist: Her Words Kill
+    img: /music/loadmyrevolverbaby.png
+    url: https://open.spotify.com/album/3iSvZtc24vByAVJb1i2IaX
+    spotify: 2aSenqTLFB9TL7zLOkrFXh 
+
+  - name: Selfish Machines
+    artist: Pierce The Veil
+    img: /music/selfishmachines.png
+    url: https://open.spotify.com/album/01dcOm8Whefyve6zChrq9Q
+    spotify: 6bGac1gBHs7kUKihrudMzq
+   
+  - name: Collide with the Sky
+    artist: Pierce The Veil
+    img: /music/collidewiththesky.png
+    url: https://open.spotify.com/album/661Hz0qJK8WIp7vAWsqKvk
+    spotify: 5u2FOoFhp495GIj5BJC77J
