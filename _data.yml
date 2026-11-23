@@ -13,3 +13,5 @@ nav:
     url: /music/
   - title: Blog
     url: /blog/
+  - title: Album
+    url: /album/

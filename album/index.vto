@@ -1,0 +1,80 @@
+---
+layout: layout.vto
+title: Album
+---
+
+<h1>album</h1>
+<p style="text-align: center;">memories...</p>
+<div class="album" id="album">
+  <div class="album-bar">
+    <button type="button" id="prev">&lt; prev</button>
+    <span id="pageinfo">page 1/1</span>
+    <button type="button" id="next">next &gt;</button>
+    <button type="button" id="gridbtn">grid</button>
+  </div>
+
+  <div class="spread" id="spread">
+    {{ for i, p of photos }}
+    <figure class="shot">
+      <div class="shot-bar">
+        <span>IMG_{{ (i + 1).toString().padStart(3, "0") }}.jpg</span>
+        <span>{{ p.date }}</span>
+      </div>
+      <a href="{{ p.src |> url }}" target="_blank" rel="noopener">
+        <img src="{{ p.src |> url }}" alt="{{ p.note }}" loading="lazy">
+      </a>
+      <figcaption>{{ p.note }}</figcaption>
+    </figure>
+    {{ /for }}
+  </div>
+
+  <p class="keys">[← →] or [Q E] page &nbsp; [Home/End] first/last &nbsp; [G] grid</p>
+</div>
+
+<script>
+(() => {
+  const album = document.getElementById("album");
+  const spread = document.getElementById("spread");
+  const shots = [...spread.querySelectorAll(".shot")];
+  const info = document.getElementById("pageinfo");
+  let page = 0;
+  let grid = false;
+
+  const perPage = () => matchMedia("(max-width: 700px)").matches ? 3 : 6;
+
+  function render(animate) {
+    const n = perPage();
+    const pages = Math.max(1, Math.ceil(shots.length / n));
+    page = Math.min(Math.max(page, 0), pages - 1);
+    album.classList.toggle("grid", grid);
+    shots.forEach((s, i) => {
+      s.hidden = !grid && (i < page * n || i >= (page + 1) * n);
+    });
+    info.textContent = grid ? `all ${shots.length} photos` : `page ${page + 1}/${pages}`;
+    if (animate) {
+      spread.classList.remove("turn");
+      void spread.offsetWidth;
+      spread.classList.add("turn");
+    }
+  }
+
+  const go = (to) => { grid = false; page = to; render(true); };
+
+  document.getElementById("prev").onclick = () => go(page - 1);
+  document.getElementById("next").onclick = () => go(page + 1);
+  document.getElementById("gridbtn").onclick = () => { grid = !grid; render(true); };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "q") go(page - 1);
+    else if (k === "arrowright" || k === "e") go(page + 1);
+    else if (k === "home") go(0);
+    else if (k === "end") go(9999);
+    else if (k === "g") { grid = !grid; render(true); }
+  });
+
+  matchMedia("(max-width: 700px)").addEventListener("change", () => render(false));
+  render(false);
+})();
+</script>

@@ -12,5 +12,6 @@ site.use(basePath());
 site.use(extractDate());
 site.add("styles.css");
 site.copy("fonts");
-site.copy([".png"]);
+site.copy([".png", ".jpg"]);
+site.copy("album/photos");
 export default site;

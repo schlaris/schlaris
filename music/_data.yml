@@ -40,3 +40,9 @@ music:
     img: /music/collidewiththesky.png
     url: https://open.spotify.com/album/661Hz0qJK8WIp7vAWsqKvk
     spotify: 5u2FOoFhp495GIj5BJC77J
+
+  - name: Downtown Battle Mountain
+    artist: Dance Gavin Dance
+    img: /music/downtownbattle.png
+    url: https://open.spotify.com/album/1jVppF8Y8tpYfDSG1WSXga
+    spotify: 1VR7ZkpI2CSQciWE92be8N
